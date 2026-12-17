@@ -55,6 +55,8 @@ const SUBTITLE_TOP = 48;
 const IMAGE_TOP = 78;
 const PANEL_GAP = 24;
 const PANEL_PAD = 14;
+// Badge (2 * radius) + its gap, i.e. where item text starts inside the panel.
+const PANEL_TEXT_INSET = 2 * 13 + 8;
 const PANEL_TOP = IMAGE_TOP - 10;
 const SUMMARY_GAP = 18;
 const MIN_HEIGHT = 320;
@@ -82,6 +84,15 @@ function text(ctx: SKRSContext2D, value: string, x: number, y: number, size: num
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   ctx.fillText(value, x, y);
+}
+
+/** Clip one heading line to maxWidth with an ellipsis (headings never wrap). */
+function truncate(ctx: SKRSContext2D, value: string, maxWidth: number, size: number, bold: boolean): string {
+  ctx.font = font(size, bold);
+  if (ctx.measureText(value).width <= maxWidth) return value;
+  const chars = [...value];
+  while (chars.length > 0 && ctx.measureText(`${chars.join("")}…`).width > maxWidth) chars.pop();
+  return `${chars.join("")}…`;
 }
 
 function roundedRect(
@@ -200,7 +211,7 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   const panelWidth = Math.round(spec.panel_width ?? 566);
   const panelX = MARGIN + image.width + PANEL_GAP;
   const panelTextX = panelX + PANEL_PAD;
-  const panelTextWidth = panelWidth - PANEL_PAD - 14;
+  const panelTextWidth = Math.max(20, panelWidth - PANEL_TEXT_INSET - PANEL_PAD);
 
   // A scratch context measures everything before the real canvas exists.
   const scratch = createCanvas(1, 1).getContext("2d");
@@ -214,7 +225,10 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
     const detailLines = wrapText(scratch, item.detail ?? "", panelTextWidth);
     return { item, titleLines, detailLines };
   });
-  let legendBottom = IMAGE_TOP + 34;
+  // Legend height: the title wraps too, so a long heading cannot leave the panel.
+  scratch.font = font(18, true);
+  const legendTitleLines = wrapText(scratch, spec.legend_title ?? "Findings (numbers match the image)", panelWidth - PANEL_PAD * 2);
+  let legendBottom = IMAGE_TOP + legendTitleLines.length * 24 + 10;
   for (const layout of itemLayouts) {
     legendBottom += layout.titleLines.length * 21 + layout.detailLines.length * 18 + 10;
   }
@@ -245,8 +259,8 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   // Background, heading, image.
   ctx.fillStyle = toHex(BG);
   ctx.fillRect(0, 0, logicalWidth, logicalHeight);
-  text(ctx, spec.title ?? "Compliance review annotation", MARGIN, TITLE_TOP, 24, true, DEFAULT_DARK);
-  text(ctx, spec.subtitle ?? "Red/orange boxes = fix or verify; green check = field is fine", MARGIN, SUBTITLE_TOP, 14, false, DEFAULT_GREY);
+  text(ctx, truncate(ctx, spec.title ?? "Compliance review annotation", logicalWidth - MARGIN * 2, 24, true), MARGIN, TITLE_TOP, 24, true, DEFAULT_DARK);
+  text(ctx, truncate(ctx, spec.subtitle ?? "Red/orange boxes = fix or verify; green check = field is fine", logicalWidth - MARGIN * 2, 14, false), MARGIN, SUBTITLE_TOP, 14, false, DEFAULT_GREY);
   ctx.drawImage(image, MARGIN, IMAGE_TOP);
 
   // Boxes, badges, short labels.
@@ -283,8 +297,11 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   // Legend panel.
   roundedRect(ctx, panelX, PANEL_TOP, panelWidth, logicalHeight - PANEL_TOP - 14, 12, WHITE, PANEL_LINE, 1);
   let y = IMAGE_TOP;
-  text(ctx, spec.legend_title ?? "Findings (numbers match the image)", panelTextX, y, 18, true, DEFAULT_DARK);
-  y += 34;
+  for (const line of legendTitleLines) {
+    text(ctx, line, panelTextX, y, 18, true, DEFAULT_DARK);
+    y += 24;
+  }
+  y += 10;
   for (const { item, titleLines, detailLines } of itemLayouts) {
     const color = parseColor(item.color, DEFAULT_GREY);
     const radius = 13;
@@ -318,7 +335,7 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   // Bottom summary card.
   if (summary.length > 0) {
     roundedRect(ctx, MARGIN, summaryTop, image.width, summaryHeight, 10, WHITE, PANEL_LINE, 1);
-    text(ctx, spec.summary_title ?? "Conclusion and fix order", MARGIN + 14, summaryTop + 10, 17, true, DEFAULT_DARK);
+    text(ctx, truncate(ctx, spec.summary_title ?? "Conclusion and fix order", image.width - 28, 17, true), MARGIN + 14, summaryTop + 10, 17, true, DEFAULT_DARK);
     let fy = summaryTop + 38;
     for (const entry of measuredSummary) {
       for (const line of entry.lines) {

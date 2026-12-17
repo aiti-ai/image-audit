@@ -52,6 +52,30 @@ test("crop writes a zoomed region", () => {
   assert.ok(existsSync(out));
 });
 
+test("annotate rejects an unknown --format", () => {
+  const spec = join(dir, "fmt.json");
+  writeFileSync(spec, JSON.stringify({ image, boxes: [{ n: 1, rect: [10, 10, 30, 30] }] }));
+  const { status, stderr } = runFail(["annotate", spec, "--format", "gif"]);
+  assert.equal(status, 1);
+  assert.match(stderr, /--format/);
+});
+
+test("validate flags an image that exists but cannot be decoded", () => {
+  const bogus = join(dir, "bogus.png");
+  writeFileSync(bogus, "not an image");
+  const spec = join(dir, "bogus.json");
+  writeFileSync(spec, JSON.stringify({ image: bogus }));
+  const { status, stdout } = runFail(["validate", spec]);
+  assert.equal(status, 2);
+  assert.match(stdout, /could not be decoded/);
+});
+
+test("crop follows the output extension", () => {
+  const out = join(dir, "crop.jpg");
+  run(["crop", image, "--rect", "20,20,100,40", "--out", out]);
+  assert.deepEqual([...readFileSync(out).subarray(0, 2)], [0xff, 0xd8]);
+});
+
 test("validate exits 2 on errors", () => {
   const bad = join(dir, "bad.json");
   writeFileSync(bad, JSON.stringify({ image, boxes: [{ rect: [10, 10, 5, 5] }] }));

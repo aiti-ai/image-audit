@@ -37,8 +37,11 @@ export async function cropImage(file: string, rect: [number, number, number, num
   ctx.drawImage(image, x, y, w, h, 0, 0, width, height);
 
   const ext = extname(file).toLowerCase();
-  const format = ext === ".jpg" || ext === ".jpeg" ? "jpeg" : ext === ".webp" ? "webp" : "png";
-  const out = resolve(options.out ?? `${file.replace(/\.[^.]+$/, "")}-crop-${x}-${y}-${w}x${h}.${format === "jpeg" ? "jpg" : format}`);
+  const inputFormat = ext === ".jpg" || ext === ".jpeg" ? "jpeg" : ext === ".webp" ? "webp" : "png";
+  const out = resolve(options.out ?? `${file.replace(/\.[^.]+$/, "")}-crop-${x}-${y}-${w}x${h}.${inputFormat === "jpeg" ? "jpg" : inputFormat}`);
+  // The output extension wins so `--out x.png` never receives JPEG bytes.
+  const outExt = extname(out).toLowerCase();
+  const format = outExt === ".jpg" || outExt === ".jpeg" ? "jpeg" : outExt === ".webp" ? "webp" : outExt === ".png" ? "png" : inputFormat;
   mkdirSync(dirname(out), { recursive: true });
   const buffer =
     format === "png"

@@ -66,6 +66,31 @@ test("draws the badge in its color and the summary card background", async () =>
   assert.ok(card[0] > 250 && card[1] > 250 && card[2] > 250, `summary pixel ${card}`);
 });
 
+test("keeps wrapped legend text inside the panel", async () => {
+  const out = join(dir, "panel.png");
+  const long =
+    "This is a deliberately long detail line that should wrap well before the panel edge, and it keeps going to make the problem obvious. 这是一段很长的中文说明，用来确认换行宽度是否按图例实际可用宽度计算。";
+  const result = await renderAnnotation({
+    image,
+    out,
+    panel_width: 300,
+    legend_title: "A very long legend title that must wrap onto several lines instead of running out of the panel",
+    boxes: [{ n: 1, rect: [40, 40, 160, 100] }],
+    items: [{ n: 1, color: "red", title: "Long detail", detail: long }],
+  });
+  const rendered = await loadImage(result.out);
+  const canvas = createCanvas(rendered.width, rendered.height);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(rendered, 0, 0);
+  const panelRight = 20 + 400 + 24 + 300;
+  const data = ctx.getImageData(panelRight + 1, 0, rendered.width - panelRight - 1, rendered.height).data;
+  let dark = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2] < 150) dark++;
+  }
+  assert.equal(dark, 0, "legend text must not cross the panel border");
+});
+
 test("honors --scale without changing logical coordinates", async () => {
   const out = join(dir, "scaled.png");
   const result = await renderAnnotation({ ...baseSpec, out }, { scale: 2 });

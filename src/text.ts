@@ -57,35 +57,36 @@ function wrapParagraph(ctx: MeasurableContext, text: string, maxWidth: number): 
       if (line && !line.endsWith(" ")) line += " ";
       continue;
     }
-    const candidate = line + token;
-    if (measure(ctx, candidate) <= maxWidth) {
-      line = candidate;
-      continue;
-    }
-
-    // Does not fit: let closing punctuation hang on the current line.
-    if (NO_LINE_START.has(token) && line) {
-      line += token;
-      continue;
-    }
-
-    if (!line) {
-      // The token alone is wider than the line: split it character by character.
-      let chunk = "";
-      for (const ch of token) {
-        if (chunk && measure(ctx, chunk + ch) > maxWidth) {
-          lines.push(chunk);
-          chunk = ch;
-        } else {
-          chunk += ch;
-        }
+    let rest = token;
+    while (rest) {
+      const candidate = line + rest;
+      if (measure(ctx, candidate) <= maxWidth) {
+        line = candidate;
+        break;
       }
-      line = chunk;
-      continue;
-    }
 
-    pushLine();
-    line = token;
+      // Does not fit: let closing punctuation hang on the current line.
+      if (NO_LINE_START.has(rest) && line) {
+        line += rest;
+        break;
+      }
+
+      // Retry on a fresh line first; a token that is still too wide there is
+      // split character by character.
+      if (line) {
+        pushLine();
+        continue;
+      }
+
+      let chunk = "";
+      for (const ch of rest) {
+        if (chunk && measure(ctx, chunk + ch) > maxWidth) break;
+        chunk += ch;
+      }
+      if (!chunk) chunk = [...rest][0];
+      lines.push(chunk);
+      rest = rest.slice(chunk.length);
+    }
   }
   pushLine();
   return lines;

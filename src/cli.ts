@@ -202,9 +202,13 @@ async function run(argv: string[]): Promise<number> {
       const specPath = parsed.positionals[0];
       if (!specPath) throw new Error("annotate needs a spec file");
       const spec = loadSpec(specPath);
+      const format = stringFlag(parsed, "format");
+      if (format && format !== "png" && format !== "jpeg" && format !== "webp") {
+        throw new Error(`--format must be png, jpeg or webp, got: ${format}`);
+      }
       const result = await renderAnnotation(spec, {
         out: outFlag(parsed),
-        format: stringFlag(parsed, "format") as OutputFormat | undefined,
+        format: format as OutputFormat | undefined,
         quality: numberFlag(parsed, "quality"),
         scale: numberFlag(parsed, "scale"),
         font: stringFlag(parsed, "font"),
@@ -250,7 +254,16 @@ async function run(argv: string[]): Promise<number> {
       if (!specPath) throw new Error("validate needs a spec file");
       const spec = loadSpec(specPath);
       const size = spec.image ? await imageSize(spec.image) : undefined;
-      const result = validateSpec(spec, size);
+      const validation = validateSpec(spec, size);
+      const issues = [...validation.issues];
+      if (spec.image && existsSync(spec.image) && !size) {
+        issues.push({ level: "error", message: `image could not be decoded: ${spec.image}` });
+      }
+      const result = {
+        errors: issues.filter((i) => i.level === "error").map((i) => i.message),
+        warnings: issues.filter((i) => i.level === "warning").map((i) => i.message),
+        issues,
+      };
       const strict = hasFlag(parsed, "strict");
       if (json) {
         console.log(JSON.stringify({ ...result, size: size ?? null }, null, 2));

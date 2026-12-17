@@ -15,6 +15,11 @@ test("splits a word that is wider than the line", () => {
   assert.deepEqual(wrapText(fakeCtx(), "abcdefghij", 40), ["abcd", "efgh", "ij"]);
 });
 
+test("splits an over-wide word after wrapping a short one", () => {
+  // 5px per char, 40px line: "ab" then a 50px word
+  assert.deepEqual(wrapText(fakeCtx(5), "ab abcdefghij", 40), ["ab", "abcdefgh", "ij"]);
+});
+
 test("breaks CJK between characters", () => {
   assert.deepEqual(wrapText(fakeCtx(), "这是一个测试", 30), ["这是一", "个测试"]);
 });
