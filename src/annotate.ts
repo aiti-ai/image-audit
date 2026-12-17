@@ -57,6 +57,9 @@ const PANEL_GAP = 24;
 const PANEL_PAD = 14;
 // Badge (2 * radius) + its gap, i.e. where item text starts inside the panel.
 const PANEL_TEXT_INSET = 2 * 13 + 8;
+// Space kept for a hanging CJK punctuation plus font-metric differences, so a
+// wrapped line can never reach the panel border.
+const PANEL_HANG_RESERVE = 16;
 const PANEL_TOP = IMAGE_TOP - 10;
 const SUMMARY_GAP = 18;
 const MIN_HEIGHT = 320;
@@ -211,7 +214,7 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   const panelWidth = Math.round(spec.panel_width ?? 566);
   const panelX = MARGIN + image.width + PANEL_GAP;
   const panelTextX = panelX + PANEL_PAD;
-  const panelTextWidth = Math.max(20, panelWidth - PANEL_TEXT_INSET - PANEL_PAD);
+  const panelTextWidth = Math.max(20, panelWidth - PANEL_TEXT_INSET - PANEL_PAD - PANEL_HANG_RESERVE);
 
   // A scratch context measures everything before the real canvas exists.
   const scratch = createCanvas(1, 1).getContext("2d");
@@ -227,7 +230,7 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   });
   // Legend height: the title wraps too, so a long heading cannot leave the panel.
   scratch.font = font(18, true);
-  const legendTitleLines = wrapText(scratch, spec.legend_title ?? "Findings (numbers match the image)", panelWidth - PANEL_PAD * 2);
+  const legendTitleLines = wrapText(scratch, spec.legend_title ?? "Findings (numbers match the image)", panelWidth - PANEL_PAD * 2 - PANEL_HANG_RESERVE);
   let legendBottom = IMAGE_TOP + legendTitleLines.length * 24 + 10;
   for (const layout of itemLayouts) {
     legendBottom += layout.titleLines.length * 21 + layout.detailLines.length * 18 + 10;
