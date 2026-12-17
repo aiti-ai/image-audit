@@ -1,6 +1,6 @@
 ---
 name: image-audit
-description: Review an image against any written specification (regulation, standard, design guideline, nameplate or instruction requirement, screenshot, UI mock) and annotate the findings back onto the image with numbered boxes, badges, a legend and a conclusion card. Use when the user asks to check or audit an image against a spec, mark issues on a picture, or redraw an annotated audit image. 当用户要求按规范审核图片、在图上标注问题或重画标注图时使用。Runs with npx @aiti-ai/image-audit (no Python).
+description: Review an image against any written specification (regulation, standard, design guideline, nameplate or instruction requirement, screenshot, UI mock) and annotate the findings back onto the image with numbered boxes, badges, a legend and a conclusion card. Use when the user asks to check or audit an image against a spec, mark issues on a picture, or redraw an annotated audit image. 当用户要求按规范审核图片、在图上标注问题或重画标注图时使用。Runs with npx @aiti-ai/image-audit.
 ---
 
 # image-audit · annotated specification review
@@ -92,10 +92,10 @@ Minimal spec:
 {
   "image": "./original.png",
   "out": "./annotated.png",
-  "title": "EU battery label review",
-  "boxes": [{ "n": 1, "rect": [577, 19, 673, 110], "color": "red", "width": 3 }],
-  "items": [{ "n": 1, "color": "red", "title": "QR code: content + size", "detail": "Annex VI A.10: real URL, ≥20×20 mm, verify scanning." }],
-  "summary": [{ "text": "1. Fix the QR code first.", "color": "red" }]
+  "title": "Interface spec review",
+  "boxes": [{ "n": 1, "rect": [120, 64, 360, 120], "color": "red", "width": 3 }],
+  "items": [{ "n": 1, "color": "red", "title": "Button: text contrast", "detail": "Design spec §3.2 requires ≥ 4.5:1; measured about 3.1:1." }],
+  "summary": [{ "text": "1. Fix the contrast first.", "color": "red" }]
 }
 ```
 
@@ -122,7 +122,7 @@ Fix the spec and re-render until clean. Never hand the user a broken image.
 
 ## Environment
 
-- Node ≥ 18, `npx`. No Python.
+- Node ≥ 18, `npx`.
 - Fonts: a system CJK font is auto-detected (Windows/macOS/Linux). If CJK text
   renders as boxes, pass `--font <path/to/font.ttc>` or install `fonts-noto-cjk`.
 - If neither the CLI nor npx is available, stop and tell the user - do not draw

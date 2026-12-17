@@ -6,7 +6,7 @@
 一个包，两样东西：
 
 - **CLI**（`npx @aiti-ai/image-audit`）：渲染标注图、行列坐标剖面、放大裁剪自检、规格校验。
-  TypeScript 实现，**不需要 Python**。
+  TypeScript 实现。
 - **Agent skill**（`skills/image-audit/SKILL.md`）：审核流程、证据纪律与输出契约。
 
 [English](./README.md) · 简体中文
@@ -50,10 +50,10 @@ image-audit init -o spec.json                  # 生成规格模板
 {
   "image": "./original.png",
   "out": "./annotated.png",
-  "title": "电池标签核查",
-  "boxes": [{ "n": 1, "rect": [577, 19, 673, 110], "color": "red", "width": 3 }],
-  "items": [{ "n": 1, "color": "red", "title": "二维码：内容 + 尺寸", "detail": "Annex VI A.10：真实 URL、≥20×20 mm、实测可扫。" }],
-  "summary": [{ "text": "1. 先改二维码。", "color": "red" }]
+  "title": "界面规范核查",
+  "boxes": [{ "n": 1, "rect": [120, 64, 360, 120], "color": "red", "width": 3 }],
+  "items": [{ "n": 1, "color": "red", "title": "按钮：文字对比度", "detail": "设计规范 §3.2 要求 ≥ 4.5:1，实测约 3.1:1。" }],
+  "summary": [{ "text": "1. 先改对比度。", "color": "red" }]
 }
 ```
 

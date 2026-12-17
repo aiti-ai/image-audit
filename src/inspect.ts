@@ -1,5 +1,4 @@
-// Coordinate calibration without Python: image size plus dark-pixel row/column
-// profiles, the same signal the original skill got from a PIL/numpy snippet.
+// Coordinate calibration: image size plus dark-pixel row/column profiles.
 
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 

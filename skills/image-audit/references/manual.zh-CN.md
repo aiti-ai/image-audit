@@ -79,10 +79,10 @@ npx -y @aiti-ai/image-audit validate spec.json --strict           # 可选的预
 {
   "image": "./original.png",
   "out": "./annotated.png",
-  "title": "EU battery label review",
-  "boxes": [{ "n": 1, "rect": [577, 19, 673, 110], "color": "red", "width": 3 }],
-  "items": [{ "n": 1, "color": "red", "title": "QR code: content + size", "detail": "Annex VI A.10: real URL, ≥20×20 mm, verify scanning." }],
-  "summary": [{ "text": "1. Fix the QR code first.", "color": "red" }]
+  "title": "Interface spec review",
+  "boxes": [{ "n": 1, "rect": [120, 64, 360, 120], "color": "red", "width": 3 }],
+  "items": [{ "n": 1, "color": "red", "title": "Button: text contrast", "detail": "Design spec §3.2 requires ≥ 4.5:1; measured about 3.1:1." }],
+  "summary": [{ "text": "1. Fix the contrast first.", "color": "red" }]
 }
 ```
 
@@ -108,7 +108,7 @@ npx -y @aiti-ai/image-audit validate spec.json --strict           # 可选的预
 
 ## 环境
 
-- Node ≥ 18，`npx`。不需要 Python。
+- Node ≥ 18，`npx`。
 - 字体：自动发现系统中文字体（Windows/macOS/Linux）。中文显示成方框时，传 `--font <path/to/font.ttc>` 或安装 `fonts-noto-cjk`。
 - 如果 CLI 和 npx 都不可用，停下来告诉用户，不要手画标注。
 

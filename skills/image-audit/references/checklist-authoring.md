@@ -15,13 +15,13 @@ at the image details.
 
 | Clause id | Requirement (paraphrase) | Normative? | How to check on the image |
 |---|---|---|---|
-| Annex VI A.10 | QR code must contain required data | yes | QR visible? size? can it be scanned? |
-| §4.2 | Rated current next to voltage | yes | text present? |
-| §5.1 | Country of origin | yes | exact wording? |
+| §4.2 | Button label must match the approved wording | yes | label visible? exact term? |
+| §5.1 | Minimum text contrast | yes | measure the contrast? |
+| §6.3 | Required notice near the footer | yes | exact wording? |
 
 Rules:
 
-- Keep the clause id exact (`Art. 10(2)`, `Annex VI A.10`, `§4.2`, `item 3`).
+- Keep the clause id exact (`Art. 10(2)`, `§4.2`, `item 3`).
 - Separate requirements from examples, notes and recommendations. Mark `Normative?`
   as no for guidance.
 - One row = one checkable thing. Split "label must show X, Y and Z".
@@ -38,7 +38,7 @@ Legend detail template:
 <clause id>: <what the clause requires>. <what is wrong / what to change>.
 ```
 
-Example: `Annex VI A.10: QR must carry the battery passport URL. Current code is 8×8 mm and not scannable - enlarge to ≥20×20 mm and verify with two scanners.`
+Example: `§4.2: the label must use the approved term. The current text is a synonym - replace it and keep the line legible.`
 
 ## 4. Uncertainty
 

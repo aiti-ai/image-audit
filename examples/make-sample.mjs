@@ -44,7 +44,6 @@ text("Output: 12V ⎓ 2.0A", 48, 182, 19);
 text("Serial: 2026-00123", 48, 212, 19);
 text("Made in China", 48, 242, 19);
 text("Manufacturer: Sample Industries Ltd.", 48, 272, 15, false, "#444444");
-text("Battery: Li-ion 3.7V 1200mAh   Warning: do not puncture", 48, 300, 14, false, "#444444");
 
 // A deliberately small QR-like square (the review flags it).
 ctx.fillStyle = "#111111";

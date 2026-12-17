@@ -7,7 +7,7 @@
 One package, two pieces:
 
 - **CLI** (`npx @aiti-ai/image-audit`): renders the annotated image, profiles
-  coordinates, crops for self-check, validates the spec. TypeScript, no Python.
+  coordinates, crops for self-check, validates the spec. TypeScript.
 - **Agent skill** (`skills/image-audit/SKILL.md`): the review workflow, evidence
   discipline and output contract.
 
@@ -54,10 +54,10 @@ Coordinates are image pixels. Minimal example:
 {
   "image": "./original.png",
   "out": "./annotated.png",
-  "title": "Battery label review",
-  "boxes": [{ "n": 1, "rect": [577, 19, 673, 110], "color": "red", "width": 3 }],
-  "items": [{ "n": 1, "color": "red", "title": "QR code: content + size", "detail": "Annex VI A.10: real URL, ≥20×20 mm, verify scanning." }],
-  "summary": [{ "text": "1. Fix the QR code first.", "color": "red" }]
+  "title": "Interface spec review",
+  "boxes": [{ "n": 1, "rect": [120, 64, 360, 120], "color": "red", "width": 3 }],
+  "items": [{ "n": 1, "color": "red", "title": "Button: text contrast", "detail": "Design spec §3.2 requires ≥ 4.5:1; measured about 3.1:1." }],
+  "summary": [{ "text": "1. Fix the contrast first.", "color": "red" }]
 }
 ```
 
