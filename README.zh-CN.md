@@ -70,6 +70,9 @@ npx skills add aiti-ai/image-audit -a pi     # skills.sh 生态
 
 也可以直接把 `skills/image-audit/` 拷进 agent 的 skills 目录。
 
+英文手册（`SKILL.md`）是权威版本，中文参考译本在
+`skills/image-audit/references/manual.zh-CN.md`。
+
 ## 字体
 
 自动发现中文字体（Windows `msyh.ttc`、macOS `PingFang.ttc`、Linux Noto CJK / WQY），

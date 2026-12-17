@@ -133,3 +133,4 @@ Fix the spec and re-render until clean. Never hand the user a broken image.
 - `references/spec-schema.md` - every spec field, with examples.
 - `references/review-levels.md` - how to choose RED/ORANGE/BLUE/GREEN.
 - `references/checklist-authoring.md` - turning a spec document into a checklist.
+- `references/manual.zh-CN.md` - Chinese reference translation of this manual (English is canonical).

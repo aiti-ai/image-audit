@@ -75,6 +75,9 @@ npx skills add aiti-ai/image-audit -a pi     # skills.sh ecosystem
 
 Or copy `skills/image-audit/` into your agent's skills directory.
 
+The English manual (`SKILL.md`) is canonical; a Chinese reference translation lives at
+`skills/image-audit/references/manual.zh-CN.md`.
+
 ## Fonts
 
 A CJK font is auto-detected (Windows `msyh.ttc`, macOS `PingFang.ttc`, Linux Noto
