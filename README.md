@@ -93,6 +93,19 @@ node examples/make-sample.mjs
 node dist/cli.js annotate examples/spec.json
 ```
 
+## Release
+
+1. Bump `version` in `package.json` and run `npm test`.
+2. Push the commit, then dispatch **Publish npm** (`.github/workflows/publish-npm.yml`) with `dry_run=false`.
+3. The workflow publishes, **waits until npm actually serves the version** (`scripts/wait-npm-visible.mjs`) and then **triggers and verifies the npmmirror sync** (`scripts/sync-npmmirror.mjs`).
+
+Both steps also run standalone against an already published version:
+
+```sh
+node scripts/wait-npm-visible.mjs --package package.json --timeout 2400
+node scripts/sync-npmmirror.mjs --package package.json --timeout 900
+```
+
 ## License
 
 MIT

@@ -42,3 +42,13 @@ jobs:
         run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm accepts the upload before the version is served; wait for the real
+      # condition instead of a fixed sleep.
+      - name: Wait until npm serves the version
+        if: inputs.dry_run == 'false'
+        run: node scripts/wait-npm-visible.mjs --package package.json --timeout 2400
+      # Mirror lag is not a release failure: log it, keep the job green.
+      - name: Sync npmmirror
+        if: inputs.dry_run == 'false'
+        continue-on-error: true
+        run: node scripts/sync-npmmirror.mjs --package package.json --timeout 900

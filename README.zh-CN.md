@@ -87,6 +87,19 @@ node examples/make-sample.mjs
 node dist/cli.js annotate examples/spec.json
 ```
 
+## 发布
+
+1. 改 `package.json` 的 `version`，跑 `npm test`。
+2. 推送后手动 dispatch **Publish npm**（`.github/workflows/publish-npm.yml`），`dry_run=false`。
+3. workflow 会发布，然后 **等 npm 真正可见**（`scripts/wait-npm-visible.mjs`），再 **触发并核验 npmmirror 同步**（`scripts/sync-npmmirror.mjs`）。
+
+两步也可以对已发布的版本在本地单独跑：
+
+```sh
+node scripts/wait-npm-visible.mjs --package package.json --timeout 2400
+node scripts/sync-npmmirror.mjs --package package.json --timeout 900
+```
+
 ## License
 
 MIT
