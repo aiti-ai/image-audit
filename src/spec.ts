@@ -2,8 +2,8 @@
 // agent skill. Field names stay compatible with the original Pillow script
 // (image/out/title/boxes/checks/items/summary), with a few additions.
 
-import { existsSync } from "node:fs";
 import { isKnownColor, type ColorSpec } from "./colors.js";
+import { fileExists } from "./io.js";
 
 export type { ColorSpec };
 
@@ -102,7 +102,7 @@ export function validateSpec(spec: AnnotationSpec, imageSize?: ImageSize): SpecV
     error("spec must be a JSON object");
   } else {
     if (!spec.image || typeof spec.image !== "string") error("`image` is required");
-    else if (!existsSync(spec.image)) error(`image not found: ${spec.image}`);
+    else if (!fileExists(spec.image)) error(`image not found: ${spec.image}`);
     if (spec.panel_width !== undefined && (!(spec.panel_width > 0) || !Number.isFinite(spec.panel_width))) {
       error("`panel_width` must be a positive number");
     }

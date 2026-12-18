@@ -2,11 +2,11 @@
 // onto the reviewed image. The spec format stays compatible with the original
 // Pillow script; the layout is measured first, so the canvas always fits.
 
-import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
 import { createCanvas, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 import { DEFAULT_DARK, DEFAULT_GREY, DEFAULT_RED, parseColor, toHex, type RGB } from "./colors.js";
 import { font, fontWarning, initFonts } from "./fonts.js";
+import { writeOutputFile } from "./io.js";
 import { validateSpec, type AnnotationSpec, type CheckSpec, type ItemSpec, type SummarySpec } from "./spec.js";
 import { wrapText } from "./text.js";
 
@@ -353,13 +353,12 @@ export async function renderAnnotation(spec: AnnotationSpec, options: RenderOpti
   const requestedOut = options.out ?? spec.out;
   const format = options.format ?? (requestedOut ? formatFromPath(requestedOut) : "png");
   const out = requestedOut ? resolve(requestedOut) : defaultOut(spec.image, format);
-  mkdirSync(dirname(out), { recursive: true });
   const quality = Math.max(1, Math.min(100, Math.round(options.quality ?? 95)));
   let buffer: Buffer;
   if (format === "png") buffer = canvas.toBuffer("image/png");
   else if (format === "jpeg") buffer = canvas.toBuffer("image/jpeg", quality);
   else buffer = canvas.toBuffer("image/webp", quality);
-  writeFileSync(out, buffer);
+  writeOutputFile(out, buffer);
 
   return { out, width: canvas.width, height: canvas.height, warnings };
 }

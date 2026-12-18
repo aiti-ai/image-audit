@@ -1,12 +1,13 @@
 // Cross-platform CJK font discovery for @napi-rs/canvas.
 //
 // No font is bundled (size + license): we register the first existing system
-// font, and IMAGE_AUDIT_FONT / --font override it. On a bare container without
-// CJK fonts, Latin text still renders with the canvas default; install
-// fonts-noto-cjk (or pass a font file) for Chinese.
+// font; callers can override it through FontOptions (the CLI wires --font and
+// IMAGE_AUDIT_FONT). On a bare container without CJK fonts, Latin text still
+// renders with the canvas default; install fonts-noto-cjk (or pass a font
+// file) for Chinese.
 
-import { existsSync } from "node:fs";
 import { GlobalFonts } from "@napi-rs/canvas";
+import { fileExists } from "./io.js";
 
 export interface FontOptions {
   regular?: string;
@@ -61,7 +62,7 @@ const LINUX_BOLD = [
 function firstExisting(candidates: string[]): string | null {
   for (const candidate of candidates) {
     try {
-      if (candidate && existsSync(candidate)) return candidate;
+      if (candidate && fileExists(candidate)) return candidate;
     } catch {
       // unreadable path: try the next one
     }
@@ -84,8 +85,8 @@ export function initFonts(options: FontOptions = {}): { family: string; boldFami
   state.initialized = true;
 
   const platform = platformCandidates();
-  const regular = firstExisting([options.regular ?? "", process.env.IMAGE_AUDIT_FONT ?? "", ...platform.regular]);
-  const bold = firstExisting([options.bold ?? "", process.env.IMAGE_AUDIT_FONT_BOLD ?? "", ...platform.bold]) ?? regular;
+  const regular = firstExisting([options.regular ?? "", ...platform.regular]);
+  const bold = firstExisting([options.bold ?? "", ...platform.bold]) ?? regular;
 
   if (regular) {
     try {
@@ -121,5 +122,5 @@ export function font(size: number, bold = false): string {
 export function fontWarning(): string | null {
   if (!state.initialized) return null;
   if (state.family !== "sans-serif") return null;
-  return "no system font found; pass --font <path> (or set IMAGE_AUDIT_FONT) if CJK text renders as boxes";
+  return "no system font found; pass --font <path> if CJK text renders as boxes";
 }

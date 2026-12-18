@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // image-audit CLI: annotate, inspect, crop and validate image review specs.
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { loadImage } from "@napi-rs/canvas";
+import { fileExists, readTextFile, writeOutputFile } from "./io.js";
 import { renderAnnotation, SpecValidationError, type OutputFormat } from "./annotate.js";
 import { cropImage } from "./crop.js";
 import { formatInspect, inspectImage } from "./inspect.js";
@@ -11,7 +11,7 @@ import { validateSpec, type AnnotationSpec } from "./spec.js";
 
 const VERSION = (() => {
   try {
-    return (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version?: string }).version ?? "0.0.0";
+    return (JSON.parse(readTextFile(new URL("../package.json", import.meta.url))) as { version?: string }).version ?? "0.0.0";
   } catch {
     return "0.0.0";
   }
@@ -129,7 +129,7 @@ function parseRect(value: string | undefined): [number, number, number, number] 
 }
 
 function loadSpec(path: string): AnnotationSpec {
-  const spec = JSON.parse(readFileSync(path, "utf8")) as AnnotationSpec;
+  const spec = JSON.parse(readTextFile(path)) as AnnotationSpec;
   // Relative image/out paths are resolved against the spec file, not the cwd.
   const base = dirname(resolve(path));
   if (spec.image && !isAbsolute(spec.image)) spec.image = resolve(base, spec.image);
@@ -211,8 +211,8 @@ async function run(argv: string[]): Promise<number> {
         format: format as OutputFormat | undefined,
         quality: numberFlag(parsed, "quality"),
         scale: numberFlag(parsed, "scale"),
-        font: stringFlag(parsed, "font"),
-        fontBold: stringFlag(parsed, "font-bold"),
+        font: stringFlag(parsed, "font") ?? process.env.IMAGE_AUDIT_FONT,
+        fontBold: stringFlag(parsed, "font-bold") ?? process.env.IMAGE_AUDIT_FONT_BOLD,
         strict: hasFlag(parsed, "strict"),
         quiet,
       });
@@ -256,7 +256,7 @@ async function run(argv: string[]): Promise<number> {
       const size = spec.image ? await imageSize(spec.image) : undefined;
       const validation = validateSpec(spec, size);
       const issues = [...validation.issues];
-      if (spec.image && existsSync(spec.image) && !size) {
+      if (spec.image && fileExists(spec.image) && !size) {
         issues.push({ level: "error", message: `image could not be decoded: ${spec.image}` });
       }
       const result = {
@@ -276,8 +276,8 @@ async function run(argv: string[]): Promise<number> {
 
     case "init": {
       const out = resolve(outFlag(parsed) ?? "spec.json");
-      if (existsSync(out) && !hasFlag(parsed, "force")) throw new Error(`${out} already exists (use --force to overwrite)`);
-      writeFileSync(out, `${JSON.stringify(templateSpec(), null, 2)}\n`);
+      if (fileExists(out) && !hasFlag(parsed, "force")) throw new Error(`${out} already exists (use --force to overwrite)`);
+      writeOutputFile(out, `${JSON.stringify(templateSpec(), null, 2)}\n`);
       console.log(out);
       return 0;
     }

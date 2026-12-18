@@ -1,9 +1,9 @@
 // Crop and zoom a region so the reviewing agent can read fine print and verify
 // box alignment without leaving the terminal.
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, extname, resolve } from "node:path";
+import { extname, resolve } from "node:path";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { writeOutputFile } from "./io.js";
 
 export interface CropOptions {
   out?: string;
@@ -42,13 +42,12 @@ export async function cropImage(file: string, rect: [number, number, number, num
   // The output extension wins so `--out x.png` never receives JPEG bytes.
   const outExt = extname(out).toLowerCase();
   const format = outExt === ".jpg" || outExt === ".jpeg" ? "jpeg" : outExt === ".webp" ? "webp" : outExt === ".png" ? "png" : inputFormat;
-  mkdirSync(dirname(out), { recursive: true });
   const buffer =
     format === "png"
       ? canvas.toBuffer("image/png")
       : format === "jpeg"
         ? canvas.toBuffer("image/jpeg", 95)
         : canvas.toBuffer("image/webp", 95);
-  writeFileSync(out, buffer);
+  writeOutputFile(out, buffer);
   return { out, width, height };
 }
