@@ -13,6 +13,12 @@ One package, two pieces:
 
 English · [简体中文](./README.zh-CN.md)
 
+![Reviewing the Gomoku demo UI: findings drawn back onto the screenshot](https://aiti.pw/images/image-audit-gomoku-review-en.png)
+
+*Example output: the Gomoku demo UI reviewed against WCAG 2.2 and platform
+conventions - contrast, target size, type scale and ARIA findings annotated
+onto the screenshot.*
+
 ## About aiti
 
 Part of the **aiti** ecosystem - a self-hosted AI development workbench powered by

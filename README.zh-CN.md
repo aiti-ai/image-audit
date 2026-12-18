@@ -11,6 +11,11 @@
 
 [English](./README.md) · 简体中文
 
+![五子棋演示界面评审：问题直接标注回截图](https://aiti.pw/images/image-audit-gomoku-review-zh.png)
+
+*示例输出：按 WCAG 2.2 与现代界面规范评审五子棋演示，把对比度、点击目标、
+字号层级与 ARIA 问题标回截图。*
+
 ## 关于 aiti
 
 属于 **aiti** 生态：基于 [pi](https://pi.dev) 的自托管 AI 开发工作台，配套主流开发工具的
