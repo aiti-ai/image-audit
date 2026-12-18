@@ -1,6 +1,6 @@
 {
   "name": "@aiti-ai/image-audit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Image compliance review and annotation: draw numbered findings back onto an image from a JSON spec. Ships an agent skill and an npx CLI.",
   "type": "module",
   "main": "dist/index.js",
