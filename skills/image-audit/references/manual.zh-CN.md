@@ -53,23 +53,23 @@
 
 ```bash
 # 暗像素行/列剖面：图片尺寸 + 内容带及峰值比例
-npx -y @aiti-ai/image-audit@0.1.2 inspect original.png --axis both --step 4
+npx -y @aiti-ai/image-audit@0.1.3 inspect original.png --axis both --step 4
 
 # 放大一个区域（nearest 保持原始像素清晰）并读取裁剪图
-npx -y @aiti-ai/image-audit@0.1.2 crop original.png --rect 577,19,96,91 --scale 3 --nearest --out /tmp/zoom.png
+npx -y @aiti-ai/image-audit@0.1.3 crop original.png --rect 577,19,96,91 --scale 3 --nearest --out /tmp/zoom.png
 ```
 
 迭代：剖面 → 裁剪 → 调整 rect → 渲染 → 读结果。
 
 ## 标注
 
-只使用固定版本的 CLI。如果 PATH 上的 `image-audit --version` 已经是 `0.1.2`，直接调用；否则通过 npx 运行固定版本：
+只使用固定版本的 CLI。如果 PATH 上的 `image-audit --version` 已经是 `0.1.3`，直接调用；否则通过 npx 运行固定版本：
 
 ```bash
-image-audit annotate spec.json                                   # 已安装 0.1.2 时
-npx -y @aiti-ai/image-audit@0.1.2 annotate spec.json             # 固定版本 npx
-npx -y @aiti-ai/image-audit@0.1.2 annotate spec.json --out review.png
-npx -y @aiti-ai/image-audit@0.1.2 validate spec.json --strict    # 可选的预检查
+image-audit annotate spec.json                                   # 已安装 0.1.3 时
+npx -y @aiti-ai/image-audit@0.1.3 annotate spec.json             # 固定版本 npx
+npx -y @aiti-ai/image-audit@0.1.3 annotate spec.json --out review.png
+npx -y @aiti-ai/image-audit@0.1.3 validate spec.json --strict    # 可选的预检查
 ```
 
 相对的 `image` / `out` 路径按 spec 文件所在目录解析，而不是当前目录。`--json` 输出机器可读结果。

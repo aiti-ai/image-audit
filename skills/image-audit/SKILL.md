@@ -1,6 +1,6 @@
 ---
 name: image-audit
-description: Review an image against any written specification (regulation, standard, design guideline, nameplate or instruction requirement, screenshot, UI mock) and annotate the findings back onto the image with numbered boxes, badges, a legend and a conclusion card. Use when the user asks to check or audit an image against a spec, mark issues on a picture, or redraw an annotated audit image. 当用户要求按规范审核图片、在图上标注问题或重画标注图时使用。Runs with npx @aiti-ai/image-audit@0.1.2 (pinned).
+description: Review an image against any written specification (regulation, standard, design guideline, nameplate or instruction requirement, screenshot, UI mock) and annotate the findings back onto the image with numbered boxes, badges, a legend and a conclusion card. Use when the user asks to check or audit an image against a spec, mark issues on a picture, or redraw an annotated audit image. 当用户要求按规范审核图片、在图上标注问题或重画标注图时使用。Runs with npx @aiti-ai/image-audit@0.1.3 (pinned).
 ---
 
 # image-audit · annotated specification review
@@ -68,24 +68,24 @@ Do not estimate box positions by eye. Use the CLI to find content bands and zoom
 
 ```bash
 # Dark-pixel row/column profile: image size + content bands with peak ratios
-npx -y @aiti-ai/image-audit@0.1.2 inspect original.png --axis both --step 4
+npx -y @aiti-ai/image-audit@0.1.3 inspect original.png --axis both --step 4
 
 # Zoom a region (nearest keeps original pixels crisp) and read the crop
-npx -y @aiti-ai/image-audit@0.1.2 crop original.png --rect 577,19,96,91 --scale 3 --nearest --out /tmp/zoom.png
+npx -y @aiti-ai/image-audit@0.1.3 crop original.png --rect 577,19,96,91 --scale 3 --nearest --out /tmp/zoom.png
 ```
 
 Iterate: profile → crop → adjust rect → render → read the result.
 
 ## Annotating
 
-Use the pinned CLI release only. If `image-audit --version` already reports `0.1.2`
+Use the pinned CLI release only. If `image-audit --version` already reports `0.1.3`
 on PATH, call it directly; otherwise run the pinned package through npx:
 
 ```bash
-image-audit annotate spec.json                                   # installed, 0.1.2
-npx -y @aiti-ai/image-audit@0.1.2 annotate spec.json             # pinned npx
-npx -y @aiti-ai/image-audit@0.1.2 annotate spec.json --out review.png
-npx -y @aiti-ai/image-audit@0.1.2 validate spec.json --strict    # optional pre-check
+image-audit annotate spec.json                                   # installed, 0.1.3
+npx -y @aiti-ai/image-audit@0.1.3 annotate spec.json             # pinned npx
+npx -y @aiti-ai/image-audit@0.1.3 annotate spec.json --out review.png
+npx -y @aiti-ai/image-audit@0.1.3 validate spec.json --strict    # optional pre-check
 ```
 
 Relative `image`/`out` paths resolve against the spec file, not the current
