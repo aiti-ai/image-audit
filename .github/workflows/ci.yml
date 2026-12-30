@@ -25,31 +25,19 @@ jobs:
       - run: npm test
 
   macos:
-    # Trusted runs use the org self-hosted mac-23 runner via its restricted
-    # runner group (self-mac-23, limited to this workflow at refs/heads/main).
-    # Hosted macOS runners repeatedly hit arm64 capacity queues and get
-    # cancelled after 15 minutes.
-    if: github.event_name != 'pull_request'
-    runs-on:
-      group: self-mac-23
-      labels: [mac-23]
-    steps:
-      - uses: actions/checkout@v7
-      # mac-23 runs macOS 11 (Big Sur): Node 24+ binaries require macOS 12+.
-      # Its runner PATH already provides Node 22 from nvm, so setup-node is skipped.
-      - run: npm ci
-      - run: npm test
-
-  macos-pr:
-    # Pull requests stay on GitHub-hosted runners so fork code never runs on
-    # the self-hosted runner.
-    if: github.event_name == 'pull_request'
-    runs-on: macos-latest
+    # Hosted macOS runners repeatedly hit arm64 capacity queues and get cancelled
+    # after 15 minutes. Trusted runs use the org self-hosted mac-23 runner, which
+    # the org runner group (self-mac-23) restricts to this workflow at
+    # refs/heads/main; pull requests stay on GitHub-hosted runners.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-latest' || 'mac-23' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+        if: github.event_name == 'pull_request'
         with:
           node-version: 26
           cache: npm
+      # mac-23 runs macOS 11 (Big Sur): Node 24+ binaries require macOS 12+.
+      # Its runner PATH already provides Node 22 from nvm, so setup-node is skipped.
       - run: npm ci
       - run: npm test
