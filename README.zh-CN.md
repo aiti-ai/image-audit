@@ -94,7 +94,7 @@ node dist/cli.js annotate examples/spec.json
 
 ## 发布
 
-1. 改 `package.json` 的 `version`，跑 `npm test`。
+1. 改 `package.json` 的 `version`，同步 `skills/image-audit/` 里固定的 `@aiti-ai/image-audit@…` 版本，跑 `npm test`。
 2. 推送后手动 dispatch **Publish npm**（`.github/workflows/publish-npm.yml`），`dry_run=false`。
 3. workflow 会发布，然后 **等 npm 真正可见**（`scripts/wait-npm-visible.mjs`），再 **触发并核验 npmmirror 同步**（`scripts/sync-npmmirror.mjs`）。
 

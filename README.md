@@ -101,7 +101,7 @@ node dist/cli.js annotate examples/spec.json
 
 ## Release
 
-1. Bump `version` in `package.json` and run `npm test`.
+1. Bump `version` in `package.json`, update the pinned `@aiti-ai/image-audit@…` version in `skills/image-audit/` to match, and run `npm test`.
 2. Push the commit, then dispatch **Publish npm** (`.github/workflows/publish-npm.yml`) with `dry_run=false`.
 3. The workflow publishes, **waits until npm actually serves the version** (`scripts/wait-npm-visible.mjs`) and then **triggers and verifies the npmmirror sync** (`scripts/sync-npmmirror.mjs`).
 
